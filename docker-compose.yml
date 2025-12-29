@@ -1,0 +1,15 @@
+services:
+  bot:
+    build: .
+    container_name: history_tree_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Persist SQLite database
+      - ./history_tree.db:/app/history_tree.db
+      # Optional: persist logs if needed, but stdout is usually enough for docker
+
+      # In case you want to use a local network for custom endpoints on the host
+      # extra_hosts:
+      #   - "host.docker.internal:host-gateway" 
